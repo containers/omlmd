@@ -96,4 +96,11 @@ def push(
     if empty_metadata:
         logger.warning(f"Pushing to {target} with empty metadata.")
     md = deserialize_mdfile(metadata) if metadata else {}
-    click.echo(Helper.from_default_registry(plain_http).push(target, path, **md))
+    response = Helper.from_default_registry(plain_http).push(target, path, **md)
+    headers = getattr(response, "headers", None) or {}
+    digest = headers.get("Docker-Content-Digest")
+    if digest:
+        click.echo(f"Pushed {target} (digest: {digest})")
+    else:
+        logger.warning("Registry response had no Docker-Content-Digest header.")
+        click.echo(f"Pushed {target}")
