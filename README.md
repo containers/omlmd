@@ -36,6 +36,13 @@ In your Python environment, use:
 pip install omlmd
 ```
 
+Alternatively, install the omlmd CLI in an isolated environment with pipx:
+
+```
+pipx install omlmd
+```
+
+
 ## Push
 
 Store ML model file `model.joblib` and its metadata in the OCI repository at `localhost:8080`:
